@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RailBite - Premium Train Food Delivery</title>
+    <!-- Google Fonts using Inter & Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Persistent Navigation Header -->
+        <header class="glass-header">
+            <div class="logo" onclick="window.router.navigate('/')">
+                <i class="fa-solid fa-train-subway logo-icon"></i>
+                <span>RailBite</span>
+            </div>
+            <nav class="nav-links">
+                <button class="nav-btn" onclick="window.router.navigate('/')"><i class="fa-solid fa-house"></i> Home</button>
+                <button class="nav-btn" onclick="window.router.navigate('/tracking')"><i class="fa-solid fa-location-crosshairs"></i> Track</button>
+                <button class="nav-btn user-btn" onclick="window.router.navigate('/profile')"><i class="fa-regular fa-circle-user"></i> Account</button>
+                <button class="nav-btn cart-btn" onclick="window.cart.toggle()"><i class="fa-solid fa-bag-shopping"></i> <span id="cart-badge" class="badge">0</span></button>
+            </nav>
+        </header>
+
+        <!-- Main Content Area where pages are injected -->
+        <main id="main-content">
+            <!-- Router inserts view here -->
+        </main>
+        
+        <!-- Cart Sidebar Component (hidden by default) -->
+        <div id="cart-sidebar" class="cart-sidebar">
+            <div class="cart-header">
+                <h2>Your Items</h2>
+                <button class="close-btn" onclick="window.cart.toggle()"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <div id="cart-content" class="cart-content"></div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cart-total-price">₹0</span>
+                </div>
+                <button class="checkout-btn" onclick="window.router.navigate('/checkout')">Proceed to Checkout</button>
+            </div>
+        </div>
+        <div id="cart-overlay" class="overlay" onclick="window.cart.toggle()"></div>
+        
+    </div>
+    
+    <!-- Scripts -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
